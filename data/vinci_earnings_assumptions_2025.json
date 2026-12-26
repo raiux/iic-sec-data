@@ -35,5 +35,5 @@
     "pe_multiple_delta": "-2"
   },
   "assumptions_warning": "P/E multiples and future EPS growth are deliberately illustrative and not calibrated to comparable companies. Do not treat as a researched price target.",
-  "accounting_note": "Official balance sheet total equity EUR 34.428bn (2025), but ESEF mapped equity says EUR 34.328bn; validation pending. This P/E pilot uses earnings only; it cannot serve as a balance sheet validation."
+  "accounting_note": "Total equity 2025 is EUR 34.328bn in both the official consolidated statements PDF and ESEF; the EUR 34.428bn on VINCI's HTML page is inconsistent with its own components. This P/E pilot uses earnings only; it cannot serve as a balance sheet validation."
 }

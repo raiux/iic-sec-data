@@ -18,6 +18,8 @@ CONCEPTS = {
     'cash_and_equivalents': ('ifrs-full:CashAndCashEquivalents', 'instant'),
     'total_assets': ('ifrs-full:Assets', 'instant'),
     'total_equity': ('ifrs-full:Equity', 'instant'),
+    'equity_parent': ('ifrs-full:EquityAttributableToOwnersOfParent', 'instant'),
+    'equity_noncontrolling': ('ifrs-full:NoncontrollingInterests', 'instant'),
     'total_liabilities': ('ifrs-full:Liabilities', 'instant'),
 }
 DIAGNOSTIC_WORDS = ('Liabilit', 'Borrow', 'Debt', 'Depreciation', 'Amortisation', 'Amortization', 'PurchaseOf', 'Purchaseof', 'Expenditure', 'CashFlowsFromUsedInInvesting')
@@ -71,6 +73,7 @@ def normalize(doc, year=2025):
         a,e=metrics['total_assets'],metrics['total_equity']
         if a['status']==e['status']=='CANDIDATE':
             output['checks'].append({'name':'derived_liabilities_reference','year':y,'status':'DERIVED_ONLY','value_eur':str(Decimal(a['value'])-Decimal(e['value'])),'reason':'Assets minus equity; must not be used to independently pass balance sheet check'})
+        output['checks'].append(check('total_equity','equity_parent','equity_noncontrolling','equity_attribution'))
     output['diagnostics']['candidate_concepts']=[{'concept':k,'fact_count':v['count'],'years':sorted(v['years']),'units':sorted(v['units'])} for k,v in sorted(diagnostic.items())]
     output['diagnostics']['note']='Inventory only: debt, depreciation and CAPEX require accounting definition and validation before mapping.'
     return output

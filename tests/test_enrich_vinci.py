@@ -24,4 +24,16 @@ class Tests(unittest.TestCase):
     def test_comparative(self):
         p='2024-01-01T00:00:00/2025-01-01T00:00:00';d={'facts':{'a':fact('ifrs-full:ProfitLoss',10,p)}}
         self.assertEqual(normalize(d)['metrics_by_year']['2024']['net_income_consolidated']['value'],'10')
+    def equity_check(self,total,parent,minority):
+        p='2026-01-01T00:00:00';facts={'a':fact('ifrs-full:Equity',total,p),'b':fact('ifrs-full:EquityAttributableToOwnersOfParent',parent,p)}
+        if minority is not None:facts['c']=fact('ifrs-full:NoncontrollingInterests',minority,p)
+        return [x for x in normalize({'facts':facts})['checks'] if x['year']==2025 and x['name']=='equity_attribution'][0]
+    def test_equity_attribution_published_vinci_2025(self):
+        # EUR m, consolidated balance sheet PDF: 30,752 + 3,576 = 34,328.
+        self.assertEqual(self.equity_check(34328,30752,3576)['status'],'PASS')
+    def test_equity_attribution_detects_web_page_total(self):
+        c=self.equity_check(34428,30752,3576)
+        self.assertEqual((c['status'],c['difference_eur']),('REVIEW','100'))
+    def test_equity_attribution_missing_component(self):
+        self.assertEqual(self.equity_check(34328,30752,None)['status'],'NOT_TESTED')
 if __name__=='__main__':unittest.main()

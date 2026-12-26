@@ -9,7 +9,7 @@ This pilot calculates a **three-scenario next-year diluted EPS × P/E range** fr
 
 The company publishes EUR 7,010m of 2025 free cash flow and EUR 19.1bn consolidated net financial debt (rounded). These are **informational only**: cash flow is not transformed into unlevered FCFF and debt is not subtracted from an equity-earnings valuation.
 
-**Important accounting discrepancy to investigate:** VINCI's consolidated 2025 statement shows total equity **EUR 34,428m**, while the current ESEF enrichment maps equity as **EUR 34,328m**. This pilot deliberately does not mark the valuation production ready, and does not infer independent liabilities from assets minus equity. Resolve this before trusting balance-sheet-dependent valuations.
+**Equity discrepancy resolved (26 December 2026):** VINCI's HTML results page shows 2025 total equity of EUR 34,428m, but its own components add up to EUR 34,328m (30,752m owners of the parent + 3,576m non-controlling interests). The official consolidated financial statements PDF prints **EUR 34,328m**, matching the ESEF extraction: https://www.vinci.com/sites/default/files/medias/file/2026/02/2025-vinci-consolidated-financial-statements.pdf. The extraction was correct. `enrich_vinci.py` now runs an `equity_attribution` check. This does not make the valuation production ready: total liabilities are still not independently tagged, so the balance-sheet identity remains NOT_TESTED.
 
 Run:
 ```bash
