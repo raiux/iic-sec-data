@@ -173,6 +173,12 @@ def compact_facts(document, cik, *, downloaded=True, require_financial=True):
     return result
 
 
+def fact_identity(row):
+    """Stable identity of a fact. SEC moves the 'frame' label to a later filing that
+    repeats the same period, so it is an index label, not provenance."""
+    return json.dumps({k: v for k, v in row.items() if k != 'frame'}, sort_keys=True)
+
+
 def recover_cache(cached, cik):
     """Validate rows independently; malformed containers fail closed before any write.
 
@@ -256,8 +262,8 @@ def collect(companies, previous):
                         for tag, concept in tags.items():
                             for unit, rows in concept['units'].items():
                                 incoming = facts.get(ns, {}).get(tag, {}).get('units', {}).get(unit, [])
-                                keys = {json.dumps(r, sort_keys=True) for r in incoming}
-                                if any(json.dumps(r, sort_keys=True) not in keys for r in rows):
+                                keys = {fact_identity(r) for r in incoming}
+                                if any(fact_identity(r) not in keys for r in rows):
                                     raise ValueError('Incomplete or revised response: prior observation missing; review required')
                 if cached:
                     # Preserve all historical provenance and unselected facts as well.
@@ -267,8 +273,14 @@ def collect(companies, previous):
                             target = merged.setdefault(ns, {}).setdefault(tag, {'units': {}})
                             for unit, rows in concept['units'].items():
                                 target_rows = target['units'].setdefault(unit, [])
+                                positions = {fact_identity(r): i for i, r in enumerate(target_rows)}
                                 for row in rows:
-                                    if row not in target_rows:
+                                    key = fact_identity(row)
+                                    if key in positions:
+                                        # Same fact: only the current SEC frame label can differ.
+                                        target_rows[positions[key]] = row
+                                    else:
+                                        positions[key] = len(target_rows)
                                         target_rows.append(row)
                     facts = merged
                 item = dict(cached or {}, **company)

@@ -352,6 +352,28 @@ class SecTests(unittest.TestCase):
                 self.assertEqual(result['rejected_observations'], [])
                 self.assertEqual(old, before)
 
+    def refresh_with(self, cached_row, incoming_rows):
+        old = cache(25)
+        old['companies'][0]['facts']['us-gaap']['Revenues']['units']['USD'] = [cached_row]
+        reply = document()
+        reply['facts']['us-gaap']['Revenues']['units']['USD'] = incoming_rows
+        self.open.side_effect = lambda *a, **k: io.BytesIO(json.dumps(reply).encode())
+        return sec.collect([COMPANY], old)['companies'][0]
+
+    def test_frame_moved_to_later_filing_is_not_a_missing_observation(self):
+        later = dict(ROW, filed='2026-10-01', accn='0000000001-26-000002', frame='CY2025')
+        item = self.refresh_with(dict(ROW, frame='CY2025'), [dict(ROW), later])
+        self.assertEqual(item['status'], 'FETCHED')
+        self.assertNotIn('error', item)
+        # No duplicate, and the frame label sits only on the latest filing.
+        self.assertEqual(item['facts']['us-gaap']['Revenues']['units']['USD'], [ROW, later])
+
+    def test_changed_value_still_blocks_when_frame_also_moves(self):
+        cached = dict(ROW, frame='CY2025')
+        item = self.refresh_with(cached, [dict(ROW, val=101)])
+        self.assertEqual(item['status'], 'STALE_RETAINED')
+        self.assertEqual(item['facts']['us-gaap']['Revenues']['units']['USD'], [cached])
+
 
 if __name__ == '__main__':
     unittest.main()
