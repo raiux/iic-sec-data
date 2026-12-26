@@ -4,7 +4,7 @@
   "fiscal_year": 2025,
   "source_document": "https://filings.xbrl.org/213800WFQ334R8UXUG83/2025-12-31/ESEF/FR/0/VINCI-2025-12-31-1-fr.json",
   "input_coverage": "full_xbrl_json",
-  "generated_at": "2026-11-02T22:41:53.014467+00:00",
+  "generated_at": "2026-12-26T23:08:50.396672+00:00",
   "metrics_by_year": {
     "2024": {
       "revenue": {
@@ -131,6 +131,32 @@
           "reg-ix-408"
         ],
         "candidate_count": 3,
+        "period": [
+          "2024-12-31"
+        ]
+      },
+      "equity_parent": {
+        "status": "CANDIDATE",
+        "value": "29947000000.0",
+        "currency": "EUR",
+        "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+        "source_fact_ids": [
+          "reg-ix-131"
+        ],
+        "candidate_count": 1,
+        "period": [
+          "2024-12-31"
+        ]
+      },
+      "equity_noncontrolling": {
+        "status": "CANDIDATE",
+        "value": "4085000000.0",
+        "currency": "EUR",
+        "concept": "ifrs-full:NoncontrollingInterests",
+        "source_fact_ids": [
+          "reg-ix-133"
+        ],
+        "candidate_count": 1,
         "period": [
           "2024-12-31"
         ]
@@ -275,6 +301,32 @@
           "2025-12-31"
         ]
       },
+      "equity_parent": {
+        "status": "CANDIDATE",
+        "value": "30752000000.0",
+        "currency": "EUR",
+        "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+        "source_fact_ids": [
+          "reg-ix-130"
+        ],
+        "candidate_count": 1,
+        "period": [
+          "2025-12-31"
+        ]
+      },
+      "equity_noncontrolling": {
+        "status": "CANDIDATE",
+        "value": "3576000000.0",
+        "currency": "EUR",
+        "concept": "ifrs-full:NoncontrollingInterests",
+        "source_fact_ids": [
+          "reg-ix-132"
+        ],
+        "candidate_count": 1,
+        "period": [
+          "2025-12-31"
+        ]
+      },
       "total_liabilities": {
         "status": "MISSING",
         "value": null,
@@ -309,6 +361,12 @@
       "reason": "Assets minus equity; must not be used to independently pass balance sheet check"
     },
     {
+      "name": "equity_attribution",
+      "year": 2024,
+      "status": "PASS",
+      "difference_eur": "0.0"
+    },
+    {
       "name": "balance_sheet_identity",
       "year": 2025,
       "status": "NOT_TESTED",
@@ -326,6 +384,12 @@
       "status": "DERIVED_ONLY",
       "value_eur": "98737000000.0",
       "reason": "Assets minus equity; must not be used to independently pass balance sheet check"
+    },
+    {
+      "name": "equity_attribution",
+      "year": 2025,
+      "status": "PASS",
+      "difference_eur": "0.0"
     }
   ],
   "diagnostics": {
